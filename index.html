@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="nl-BE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gemoedsrust bij digitale communicatie — Wandelclub</title>
+  <style>
+    :root {
+      --bg: #f6f4ef;
+      --surface: #ffffff;
+      --surface-soft: #eef2ec;
+      --ink: #1f2924;
+      --muted: #526058;
+      --accent: #2f5d46;
+      --accent-soft: #dce9e1;
+      --border: #d6ddd7;
+      --warn-bg: #fbf3e4;
+      --warn-border: #d8b46c;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.7;
+      font-size: 17px;
+    }
+
+    .wrap {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+
+    header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px 28px 24px;
+      margin-bottom: 24px;
+    }
+
+    .eyebrow {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      font-weight: 700;
+      margin: 0 0 8px;
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(1.7rem, 3.5vw, 2.35rem);
+      line-height: 1.2;
+    }
+
+    .lead {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    nav.toc {
+      background: var(--surface-soft);
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin-bottom: 24px;
+      font-size: 0.95rem;
+    }
+
+    nav.toc strong {
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    nav.toc a {
+      color: var(--accent);
+      text-decoration: none;
+      margin-right: 14px;
+    }
+
+    nav.toc a:hover,
+    nav.toc a:focus-visible {
+      text-decoration: underline;
+    }
+
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 26px 28px;
+      margin-bottom: 20px;
+    }
+
+    h2 {
+      margin: 0 0 12px;
+      font-size: 1.35rem;
+      line-height: 1.3;
+      color: var(--accent);
+    }
+
+    h3 {
+      margin: 20px 0 6px;
+      font-size: 1.08rem;
+    }
+
+    p { margin: 0 0 14px; }
+    ul, ol { margin: 0 0 14px; padding-left: 22px; }
+    li { margin-bottom: 6px; }
+
+    figure {
+      margin: 20px 0;
+      padding: 12px;
+      background: var(--bg);
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+    }
+
+    figcaption {
+      margin-top: 8px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .callout {
+      background: var(--warn-bg);
+      border-left: 4px solid var(--warn-border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin: 16px 0;
+    }
+
+    /* Inline tooltips (hover op desktop, klik/tik & toetsenbord overal) */
+    .tip {
+      position: relative;
+      display: inline;
+      border-bottom: 2px dotted var(--accent);
+      background: var(--accent-soft);
+      color: var(--ink);
+      border-radius: 4px;
+      padding: 0 4px;
+      cursor: help;
+      font-weight: 500;
+      outline: none;
+    }
+
+    .tip:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .tip-bubble {
+      display: none;
+      position: absolute;
+      left: 50%;
+      bottom: calc(100% + 10px);
+      transform: translateX(-50%);
+      width: min(320px, 82vw);
+      background: #18221d;
+      color: #f7faf8;
+      font-size: 0.9rem;
+      font-weight: 400;
+      line-height: 1.45;
+      padding: 10px 12px;
+      border-radius: 10px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2);
+      z-index: 30;
+      text-align: left;
+    }
+
+    .tip-bubble::after {
+      content: "";
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      transform: translateX(-50%);
+      border: 6px solid transparent;
+      border-top-color: #18221d;
+    }
+
+    @media (hover: hover) {
+      .tip:hover .tip-bubble {
+        display: block;
+      }
+    }
+
+    .tip.is-open .tip-bubble,
+    .tip:focus-visible .tip-bubble {
+      display: block;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-top: 28px;
+    }
+
+    @media (max-width: 600px) {
+      header, section { padding: 20px 18px; }
+      .tip-bubble {
+        position: fixed;
+        left: 16px;
+        right: 16px;
+        bottom: 16px;
+        top: auto;
+        transform: none;
+        width: auto;
+      }
+      .tip-bubble::after { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <p class="eyebrow">Wandelclub · Digitale gids</p>
+      <h1>Gemoedsrust bij digitale communicatie</h1>
+      <p class="lead">
+        Je hoort het nu bijna dagelijks: er is weer ergens informatie gelekt na een digitale inbraak. AI is daarbij een mes met twee scherpe randen en het risico op ongevraagde berichten groeit. Je hoeft dit niet in één keer te lezen: keer af en toe eens terug, zonder schrik, gewoon met wat rustige duiding.
+      </p>
+    </header>
+
+    <nav class="toc" aria-label="Inhoudsopgave">
+      <strong>Snel naar</strong>
+      <a href="#analoog-digitaal">Analoge vs. digitale post</a>
+      <a href="#wapenen">Hoe je te wapenen</a>
+      <a href="#whatsapp-toestel">Telefoon &amp; WhatsApp</a>
+      <a href="#qr-codes">QR-codes</a>
+      <a href="#noodplan">Wat als het fout gaat?</a>
+      <a href="#ai-updates">AI &amp; updates</a>
+    </nav>
+
+    <main>
+      <section id="analoog-digitaal">
+        <h2>Delen van informatie in het digitale tijdperk</h2>
+        <p>
+          Vroeger nam je de hoorn van de telefoon of schreef je een briefje voor de brievenbus. Vandaag gebruiken we daarnaast e-mail, sms, WhatsApp en iMessage. Toch lijken de onderliggende stappen nog sterk op de analoge wereld.
+        </p>
+
+        <figure>
+          <img src="brief-of-email.jpg" alt="Vergelijking tussen fysieke postbezorging en digitale e-mailbezorging">
+          <figcaption>Van brief tot e-mail: de overeenkomst tussen fysieke en digitale bezorging.</figcaption>
+        </figure>
+
+        <p>
+          Een webadres heet een
+          <span class="tip" tabindex="0">URL<span class="tip-bubble">Uniform Resource Locator: het volledige webadres dat aangeeft waar een pagina of bestand staat.</span></span>.
+          Oplichters veranderen vaak één letter vlak voor het punt (zoals een hoofdletter <code>I</code> in plaats van een kleine <code>l</code> in <code>wandeIclub.be</code>), terwijl wat na de eerste schuine streep staat minder zegt over de echte afzender.
+        </p>
+
+        <figure>
+          <img src="url-opbouw.jpg" alt="Opbouw van een URL met protocol, subdomein, domeinnaam, extensie en pad">
+          <figcaption>Opbouw van een webadres (URL) en controle van het hoofddomein.</figcaption>
+        </figure>
+
+        <h3>Herkenbare vergelijkingen</h3>
+        <ul>
+          <li><strong>E-mail:</strong> je gewone brievenbus, waar soms valse post (<span class="tip" tabindex="0">phishing<span class="tip-bubble">Valse berichten die zich voordoen als bank, pakjesdienst of overheid om codes of geld te ontfutselen.</span></span>) tussen zit.</li>
+          <li><strong>Sms en WhatsApp:</strong> een briefje onder de deur — persoonlijker, waardoor we sneller minder op onze hoede zijn.</li>
+          <li><strong>Pop-ups:</strong> een onverwachte verkoper aan de deur die haast maakt. Sluit het venster.</li>
+          <li><strong>Bijlagen en downloads:</strong> een ongevraagd pakketje zonder duidelijke afzender.</li>
+        </ul>
+      </section>
+
+      <section id="wapenen">
+        <h2>Hoe je te wapenen</h2>
+        <ul>
+          <li><strong>Twijfel bij haast en paniek:</strong> het is bijna nooit zo dringend dat je meteen op een link moet klikken. Verifieer telefonisch via een zelf opgezocht nummer.</li>
+          <li><strong>Controleer de afzender via een andere weg:</strong> beweeg op pc met de muis over een link om het doel te zien; houd op tablet of telefoon langer ingedrukt.</li>
+          <li><strong>Extra beveiliging (<span class="tip" tabindex="0">2FA<span class="tip-bubble">Tweefactorauthenticatie: een extra stap (authenticator-app of passkey) naast je wachtwoord.</span></span>):</strong> gebruik waar mogelijk een authenticator-app of passkey in plaats van enkel een wachtwoord.</li>
+          <li><strong>Verschillende wachtwoorden:</strong> een wachtwoordbeheerder met een sterke openingszin helpt om overal unieke wachtwoorden te gebruiken.</li>
+          <li><strong>Tweede e-mailadres:</strong> gebruik een apart adres (bijv. bij een Europese aanbieder zoals Proton) voor gevoelige diensten zoals bank, mutualiteit en overheid.</li>
+          <li><strong>Melden:</strong> stuur verdachte berichten door naar <code>verdacht@safeonweb.be</code>.</li>
+        </ul>
+      </section>
+
+      <section id="whatsapp-toestel">
+        <h2>Je telefoon en WhatsApp wat strakker zetten</h2>
+        <ul>
+          <li><strong>Profielfoto, info en groepen:</strong> zet deze bij voorkeur op <em>Mijn contacten</em> (met uitzonderingen waar nodig).</li>
+          <li><strong>Onbekende bellers stilhouden:</strong> laat oproepen van onbekende nummers geruisloos voorbijgaan.</li>
+          <li><strong>Verificatie in twee stappen:</strong> stel een extra pincode in op WhatsApp.</li>
+          <li><strong>Machtigingen:</strong> beperk toegang tot microfoon en locatie tot wat echt nodig is.</li>
+        </ul>
+      </section>
+
+      <section id="qr-codes">
+        <h2>Let op met QR-codes (<span class="tip" tabindex="0">quishing<span class="tip-bubble">Phishing via een QR-code, bijvoorbeeld via een overgeplakte sticker op een paaltje of flyer.</span></span>)</h2>
+        <p>
+          Een QR-code is een verkapte link. Controleer bij stickers op paaltjes of flyers eerst het getoonde adres en bij betalingen altijd de begunstigde en het bedrag in je eigen bankapp.
+        </p>
+      </section>
+
+      <section id="noodplan">
+        <h2>Wat als het tóch eens fout gaat?</h2>
+        <ol>
+          <li><strong>Zet de geldkraan dicht:</strong> neem meteen contact op met je bank of blokkeer je kaart via het officiële kanaal (Card Stop).</li>
+          <li><strong>Scherm je accounts af:</strong> wijzig eerst het wachtwoord van je e-mailadres, daarna van de betrokken dienst, en log sessies uit.</li>
+          <li><strong>Meld gericht:</strong> stuur het bericht naar <code>verdacht@safeonweb.be</code>, maar <strong>niet</strong> naar de hele wandelgroep.</li>
+        </ol>
+        <div class="callout">
+          <strong>Tip voor de club:</strong> deel verdachte screenshots of links liever niet in de groepschat zodat niemand per ongeluk tikt.
+        </div>
+      </section>
+
+      <section id="ai-updates">
+        <h2>AI en beveiligingsupdates</h2>
+        <p>
+          AI “begrijpt” geen tekst zoals een mens, maar kan wel overtuigend schrijven én helpen bij het opsporen van zwakheden. Daarom blijven tijdelijke beveiligingsupdates voor Windows, macOS, iOS en Android essentieel.
+        </p>
+      </section>
+    </main>
+
+    <footer>
+      Tot slot: een klein beetje extra moeite kost soms gemak, maar levert vooral gemoedsrust op.
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const tips = Array.from(document.querySelectorAll('.tip'));
+
+      function closeAll(except) {
+        tips.forEach((tip) => {
+          if (tip !== except) tip.classList.remove('is-open');
+        });
+      }
+
+      tips.forEach((tip) => {
+        tip.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const willOpen = !tip.classList.contains('is-open');
+          closeAll(tip);
+          tip.classList.toggle('is-open', willOpen);
+        });
+
+        tip.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            const willOpen = !tip.classList.contains('is-open');
+            closeAll(tip);
+            tip.classList.toggle('is-open', willOpen);
+          } else if (e.key === 'Escape') {
+            tip.classList.remove('is-open');
+          }
+        });
+      });
+
+      document.addEventListener('click', () => closeAll(null));
+    })();
+  </script>
+</body>
+</html>
