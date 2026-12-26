@@ -1,0 +1,3 @@
+# Bestanden met enkel cijfers als naam en .jpg of .xcf als extensie
+*[0-9].jpg
+*[0-9].xcf
